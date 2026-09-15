@@ -116,7 +116,7 @@ const manifestContent = `<?xml version="1.0" encoding="utf-8"?>
             ProcessorArchitecture="x64" />
   <Properties>
     <DisplayName>EasyDist</DisplayName>
-    <PublisherDisplayName>Saayan</PublisherDisplayName>
+    <PublisherDisplayName>SaayanSoft</PublisherDisplayName>
     <Logo>Assets\\StoreLogo.png</Logo>
     <Description>EasyDist - Distribution Helper Tool for cross-platform app developers</Description>
   </Properties>

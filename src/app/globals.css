@@ -71,6 +71,7 @@
   html,
   body {
     @apply h-full overflow-hidden;
+    background-color: #1f1f23;
   }
 
   body {

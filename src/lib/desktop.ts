@@ -17,6 +17,29 @@ export function isDesktopApp(): boolean {
 /**
  * Window Controls
  */
+export async function showWindow(): Promise<void> {
+  if (isTauri()) {
+    try {
+      const { getCurrentWindow } = await import('@tauri-apps/api/window');
+      const win = getCurrentWindow();
+      await win.show();
+      await win.setFocus();
+    } catch (e) {
+      try {
+        const { invoke } = await import('@tauri-apps/api/core');
+        await invoke('show_main_window');
+      } catch (err) {
+        console.error('Failed to show window in Tauri:', err);
+      }
+    }
+  } else if (isElectron()) {
+    try {
+      const { ipcRenderer } = (window as any).require('electron');
+      ipcRenderer.send('window-show');
+    } catch (e) {}
+  }
+}
+
 export async function minimizeWindow(): Promise<void> {
   if (isTauri()) {
     try {

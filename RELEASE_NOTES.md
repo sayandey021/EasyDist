@@ -1,3 +1,24 @@
+# EasyDist v1.7.1 Release Notes
+
+**Release Date:** September 14, 2026
+
+EasyDist **v1.7.1** delivers critical startup performance and visual polish fixes, completely eliminating the white and black flash screens on Windows launch for a seamless, instant-open desktop experience.
+
+## 🚀 Performance & UX Improvements
+
+### Zero-Flash Startup Experience
+*   **Eliminated White & Black Flash Screens:** Fixed the startup flicker where WebView2 rendered a default white canvas followed by an empty black screen while Next.js components initialized.
+*   **Hidden Window Initialization:** Configured native desktop window with `"visible": false` and `"backgroundColor": "#1f1f23"` in `tauri.conf.json`, keeping the window invisible until layout and components are painted.
+*   **Dark Theme Pre-rendering:** Baked `dark` class and baseline dark background styling directly into the root `<html>` and `<body>` tags and base CSS layer, preventing Flash of Unstyled Theme (FOUT) before hydration.
+*   **Frame-Synchronized Window Reveal:** Integrated `requestAnimationFrame` on TitleBar client mount to reveal the window seamlessly only after the initial frame has been rendered by React.
+
+### Rust Backend & Desktop Bridge Hardening
+*   **Dedicated Window Show Command:** Implemented `show_main_window` Tauri command with capability permissions (`core:window:allow-show`, `core:window:allow-set-focus`) for safe window reveals from the frontend.
+*   **Startup Safety Fallback:** Added a background fallback thread in Tauri's `.setup()` hook to automatically reveal the window after a 3-second timeout if frontend execution is ever delayed, ensuring the app is never stuck hidden.
+*   **Unified Desktop Bridge (`desktop.ts`):** Added cross-platform `showWindow()` helper with dual Tauri v2 and Electron fallback support.
+
+---
+
 # EasyDist v1.7.0 Release Notes
 
 **Release Date:** September 6, 2026

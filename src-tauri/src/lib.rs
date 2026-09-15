@@ -75,6 +75,14 @@ fn cancel_exit() {
     // Exit cancelled by user
 }
 
+#[tauri::command]
+fn show_main_window(app: AppHandle) {
+    if let Some(window) = app.get_webview_window("main") {
+        let _ = window.show();
+        let _ = window.set_focus();
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let app_state = Arc::new(AppState::default());
@@ -94,13 +102,26 @@ pub fn run() {
             get_skip_close_confirmation,
             set_skip_close_confirmation,
             confirm_exit,
-            cancel_exit
+            cancel_exit,
+            show_main_window
         ])
         .setup(move |app| {
             let initial_skip = load_settings(&app.handle());
             app_state
                 .skip_close_confirmation
                 .store(initial_skip, Ordering::SeqCst);
+
+            // Safety fallback: ensure the window is shown after a short timeout if the frontend hasn't already shown it
+            let app_handle = app.handle().clone();
+            std::thread::spawn(move || {
+                std::thread::sleep(std::time::Duration::from_millis(3000));
+                if let Some(window) = app_handle.get_webview_window("main") {
+                    if let Ok(false) = window.is_visible() {
+                        let _ = window.show();
+                        let _ = window.set_focus();
+                    }
+                }
+            });
 
             if cfg!(debug_assertions) {
                 app.handle().plugin(

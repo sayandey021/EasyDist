@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "EasyDist",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "identifier": "com.saayanstudio.easydist",
   "build": {
     "frontendDist": "../out",
@@ -24,7 +24,9 @@
         "transparent": false,
         "shadow": true,
         "center": true,
-        "theme": "Dark"
+        "theme": "Dark",
+        "visible": false,
+        "backgroundColor": "#1f1f23"
       }
     ],
     "security": {
@@ -41,7 +43,7 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "publisher": "Saayan",
+    "publisher": "SaayanSoft",
     "copyright": "Copyright © 2026 Saayan Studio",
     "shortDescription": "EasyDist - Distribution Helper Tool",
     "longDescription": "EasyDist streamlines cross-platform software packaging, manifest generation, and distribution."

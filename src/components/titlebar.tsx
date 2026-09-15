@@ -160,6 +160,7 @@ function getActiveRouteInfo(pathname: string): { title: string; category?: strin
 
 import {
   isDesktopApp,
+  showWindow,
   minimizeWindow,
   toggleMaximizeWindow,
   isWindowMaximized,
@@ -180,6 +181,13 @@ export function TitleBar() {
   useEffect(() => {
     setMounted(true);
     setIsDesktop(isDesktopApp());
+
+    // Reveal window seamlessly once frontend has mounted and painted the initial frame
+    if (isDesktopApp()) {
+      requestAnimationFrame(() => {
+        showWindow();
+      });
+    }
 
     const unsubscribe = onWindowMaximizedChange((maximized: boolean) => {
       setIsMaximized(maximized);

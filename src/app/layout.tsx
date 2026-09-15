@@ -36,13 +36,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={inter.variable}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} dark`} style={{ colorScheme: 'dark', backgroundColor: '#1f1f23' }}>
       <head>
         {/* Preconnect to external image domains for faster loading */}
         <link rel="preconnect" href="https://images.unsplash.com" />
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
       </head>
-      <body className={`${inter.className} antialiased`} suppressHydrationWarning>
+      <body className={`${inter.className} antialiased`} style={{ backgroundColor: '#1f1f23' }} suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
