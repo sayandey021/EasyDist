@@ -6,6 +6,7 @@ import { flushSync } from 'react-dom';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import appLogo from '../../public/icon.png';
 import {
   SidebarHeader,
   SidebarContent,
@@ -220,6 +221,7 @@ const CollapsibleSection = memo(function CollapsibleSection({
 // Navigation data - sorted alphabetically by label, with logo paths
 const windowsItems = [
   { href: '/chocolatey', logoPath: PlatformLogos['Chocolatey'], label: 'Chocolatey' },
+  { href: '/portableapps', logoPath: PlatformLogos['PortableApps'], label: 'PortableApps' },
   { href: '/scoop', logoPath: PlatformLogos['Scoop'], label: 'Scoop' },
   { href: '/winget', logoPath: PlatformLogos['WinGet'], label: 'WinGet' },
 ];
@@ -230,6 +232,7 @@ const macOSItems = [
 ];
 
 const linuxItems = [
+  { href: '/appimagehub', logoPath: PlatformLogos['AppImageHub'], label: 'AppImageHub' },
   { href: '/aur', logoPath: PlatformLogos['AUR'], label: 'AUR' },
   { href: '/copr', logoPath: PlatformLogos['Copr'], label: 'Copr' },
   { href: '/flathub', logoPath: PlatformLogos['Flathub'], label: 'Flathub' },
@@ -259,21 +262,26 @@ const commercialItems = [
   { href: '/malavida', logoPath: PlatformLogos['Malavida'], label: 'Malavida' },
   { href: '/microsoft-store', logoPath: PlatformLogos['Microsoft Store'], label: 'Microsoft Store' },
   { href: '/oppo-market', logoPath: PlatformLogos['OPPO App Market'], label: 'OPPO App Market' },
+  { href: '/qooapp', logoPath: PlatformLogos['QooApp'], label: 'QooApp' },
   { href: '/softonic', logoPath: PlatformLogos['Softonic'], label: 'Softonic' },
+  { href: '/taptap', logoPath: PlatformLogos['TapTap'], label: 'TapTap' },
   { href: '/uptodown', logoPath: PlatformLogos['Uptodown'], label: 'Uptodown' },
   { href: '/vivo-appstore', logoPath: PlatformLogos['Vivo V-Appstore'], label: 'Vivo V-Appstore' },
   { href: '/xiaomi-getapps', logoPath: PlatformLogos['Xiaomi GetApps'], label: 'Xiaomi GetApps' },
 ];
 
 const gamingItems = [
+  { href: '/crazygames', logoPath: PlatformLogos['CrazyGames'], label: 'CrazyGames' },
   { href: '/epic-games', logoPath: PlatformLogos['Epic Games Store'], label: 'Epic Games' },
   { href: '/gamejolt', logoPath: PlatformLogos['Game Jolt'], label: 'Game Jolt' },
   { href: '/gog', logoPath: PlatformLogos['GOG.com'], label: 'GOG.com' },
+  { href: '/humble-bundle', logoPath: PlatformLogos['Humble Bundle'], label: 'Humble Bundle' },
   { href: '/itch-io', logoPath: PlatformLogos['Itch.io'], label: 'Itch.io' },
   { href: '/newgrounds', logoPath: PlatformLogos['Newgrounds'], label: 'Newgrounds' },
   { href: '/nintendo', logoPath: PlatformLogos['Nintendo'], label: 'Nintendo' },
   { href: '/playstation', logoPath: PlatformLogos['PlayStation'], label: 'PlayStation' },
   { href: '/poki', logoPath: PlatformLogos['Poki'], label: 'Poki' },
+  { href: '/roblox', logoPath: PlatformLogos['Roblox'], label: 'Roblox' },
   { href: '/steam', logoPath: PlatformLogos['Steam'], label: 'Steam' },
   { href: '/xbox', logoPath: PlatformLogos['Xbox'], label: 'Xbox' },
 ];
@@ -299,6 +307,11 @@ const languageManagers = [
   { href: '/nuget', logoPath: PlatformLogos['NuGet'], icon: Code, label: 'NuGet' },
   { href: '/packagist', logoPath: PlatformLogos['Packagist'], icon: Code, label: 'Packagist' },
   { href: '/go', logoPath: PlatformLogos['Go'], icon: Code, label: 'Go' },
+  { href: '/maven', logoPath: PlatformLogos['Maven Central'], icon: Code, label: 'Maven Central' },
+  { href: '/gradle', logoPath: PlatformLogos['Gradle'], icon: Code, label: 'Gradle' },
+  { href: '/rubygems', logoPath: PlatformLogos['RubyGems'], icon: Code, label: 'RubyGems' },
+  { href: '/cpan', logoPath: PlatformLogos['CPAN'], icon: Code, label: 'CPAN' },
+  { href: '/conda', logoPath: PlatformLogos['Conda'], icon: Code, label: 'Conda' },
 ];
 
 const extensionItems = [
@@ -313,6 +326,7 @@ const extensionItems = [
 ];
 
 const otherItems = [
+  { href: '/blender-extensions', logoPath: PlatformLogos['Blender Extensions'], label: 'Blender Extensions' },
   { href: '/eclipse-marketplace', logoPath: PlatformLogos['Eclipse Marketplace'], label: 'Eclipse Marketplace' },
   { href: '/figma-community', logoPath: PlatformLogos['Figma Community'], label: 'Figma Community' },
   { href: '/jetbrains-marketplace', logoPath: PlatformLogos['JetBrains Marketplace'], label: 'JetBrains Marketplace' },
@@ -320,6 +334,8 @@ const otherItems = [
   { href: '/open-vsx', logoPath: PlatformLogos['Open VSX Registry'], label: 'Open VSX Registry' },
   { href: '/package-control', logoPath: PlatformLogos['Package Control'], label: 'Package Control' },
   { href: '/raycast-store', logoPath: PlatformLogos['Raycast Store'], label: 'Raycast Store' },
+  { href: '/unity-asset-store', logoPath: PlatformLogos['Unity Asset Store'], label: 'Unity Asset Store' },
+  { href: '/fab', logoPath: PlatformLogos['Fab'], label: 'Fab' },
   { href: '/vscode-marketplace', logoPath: PlatformLogos['VS Code Marketplace'], label: 'VS Code Marketplace' },
 ];
 
@@ -433,11 +449,12 @@ const AppSidebar = () => {
         <div className="flex items-center gap-2 p-2">
           <Link href="/" prefetch={true} scroll={false} className="flex items-center gap-2">
             <Image
-              src="/icon.png"
+              src={appLogo}
               alt="EasyDist Logo"
               width={36}
               height={36}
               className="rounded-lg"
+              priority
             />
             <h2 className="text-base font-semibold">EasyDist</h2>
           </Link>

@@ -1,3 +1,84 @@
+# EasyDist Changelog
+
+All notable changes to the EasyDist distribution helper platform are documented in this file.
+
+---
+
+# EasyDist v1.8.0
+
+**Release Date:** November 15, 2026
+
+EasyDist **v1.8.0** delivers a major expansion to software and game distribution coverage, adding **14 platforms** spanning Gaming, Commercial & Mobile Stores, Windows Portable Ecosystems, Linux Packaging, Language & Runtime Package Registries, and Creative & Engine Marketplaces.
+
+## 🚀 What's New & Enhancements
+
+### 🎮 Gaming & Web Marketplaces
+*   **Humble Bundle (`/humble-bundle`):** Added complete distribution guide for Humble Store and Humble Widget. Covers DRM-free and Steam key delivery, charity donation splits, developer revenue shares (up to 95% via widget, 75% store), and developer application workflows.
+*   **CrazyGames (`/crazygames`):** Added distribution support for the premier browser gaming platform. Details HTML5 / WebGL game publishing, revenue share from video/banner ads, SDK integration for achievements and rewarded ads, and global reach to 30M+ monthly active players.
+
+### 📱 Commercial & Mobile App Stores
+*   **TapTap Developer Center (`/taptap`):** Added developer guide for TapTap global and mainland gaming store. Features 0% platform revenue share for games with no in-app billing / standard payment, TapTap SDK (cloud saves, leaderboard, TapTap login), and pre-registration community tools.
+*   **QooApp Developer Platform (`/qooapp`):** Added distribution documentation for the leading Asian anime/manga gaming community. Includes multilingual store listing optimization, direct APK distribution, and developer portal sign-up.
+
+### 🪟 Windows & 🐧 Linux Ecosystems
+*   **PortableApps.com (`/portableapps`):** Integrated documentation for the PortableApps format (`.paf.exe`). Details PAF specification, PortableApps Launcher generator, zero-install portable deployment without registry pollution, and inclusion in the official PortableApps platform directory.
+*   **AppImageHub (`/appimagehub`):** Added packaging and directory listing guide for AppImage. Explains universal single-file Linux binaries, AppStream desktop metadata integration (`appstreamcli`), GitHub Releases publishing, and automatic AppImageHub catalog synchronization.
+
+### 📦 Language & Runtime Package Registries
+*   **Maven Central (`/maven`):** Dedicated guide for JVM library publishing to Maven Central via Sonatype Central Portal (`central.sonatype.com`). Details namespace verification, GPG artifact signing, `pom.xml` requirements, and automated deployment.
+*   **Gradle (`/gradle`):** Dedicated guide for Gradle build automation, publishing to the Gradle Plugin Portal (`plugins.gradle.org`) using `com.gradle.plugin-publish`, standalone application distribution (`distZip`, `distTar`), and Gradle wrapper distribution.
+*   **RubyGems (`/rubygems`):** Added complete Ruby gem authoring and publishing guide. Features `.gemspec` configuration, `gem build`, multi-factor authentication (MFA) security requirements, and `gem push` commands.
+*   **CPAN / MetaCPAN (`/cpan`):** Added guide for Perl distribution via PAUSE (Perl Authors Upload Server). Details `Makefile.PL` / `Build.PL`, documentation testing, PAUSE account setup, and MetaCPAN indexing.
+*   **Conda & Conda-Forge (`/conda`):** Full packaging guide for scientific and multi-language cross-platform binaries. Covers `meta.yaml` recipe architecture, `conda-build`, Conda-Forge feedstock PR workflow, and automated multi-architecture building.
+
+### 🎨 Creative & Engine Marketplaces
+*   **Blender Extensions (`/blender-extensions`):** Added guide for the official Blender 4.2+ Extensions Platform (`extensions.blender.org`). Covers `blender_manifest.toml`, Python add-on packaging, online community approval, and in-app one-click installs.
+*   **Unity Asset Store (`/unity-asset-store`):** Comprehensive guide for Unity Publisher Portal. Includes Package Manager (UPM) standard structure, publisher submission guidelines, 70% revenue split, and Asset Store Tools package validation.
+*   **Fab (`/fab`):** Added distribution guide for Epic Games' unified digital marketplace (Fab, formerly Unreal Engine Marketplace). Details 88/12 developer-first revenue split, plugin/asset packaging criteria, code and content guidelines, and Fab developer onboarding.
+
+### 🔍 Platform UI, Navigation & Vector Logos
+*   **Custom Vector Assets:** Designed and integrated dedicated SVG logos for all platforms in `public/logos/`, including distinct logos for Apache Maven and Gradle.
+*   **Unified Search & Navigation:** Added all platforms to `ALL_PLATFORMS` search index in TitleBar and categorized sidebar navigation across Windows, Linux, Commercial, Games, Package Managers, and Other.
+*   **Interactive Dashboard Cards:** Integrated all platforms into the main EasyDist dashboard categorized grids.
+
+---
+
+# EasyDist v1.7.2
+
+**Release Date:** November 15, 2026
+
+EasyDist **v1.7.2** introduces a complete brand identity overhaul with new multi-resolution application icons across all desktop and mobile platforms, native bundling of UI logo assets, adds **Roblox** as a supported game distribution platform with under-16 audience fee guidance, and clarifies refundable fee policies for Steam and Roblox.
+
+## 🚀 What's New & Enhancements
+
+### 🎨 Brand Identity & App Icon Overhaul
+*   **New Brand Identity:** Replaced legacy icons with a sleek new rocket-and-package cube brand icon across the entire application ecosystem.
+*   **Complete Multi-Platform Icon Suite:**
+    *   **Windows:** Generated multi-resolution `icon.ico` (256x256, 128x128, 64x64, 48x48, 32x32, 16x16) and Windows Store MSIX/AppX assets (`StoreLogo.png`, `Square44x44Logo.png`, `Square71x71Logo.png`, `Square150x150Logo.png`, `Square310x310Logo.png`, etc.).
+    *   **macOS:** Generated retina `icon.icns` (1024x1024).
+    *   **Linux & Tauri:** Generated standard PNG sizes (`32x32`, `64x64`, `128x128`, `128x128@2x`, `icon.png`).
+    *   **Mobile Platforms:** Full Android adaptive mipmap suite (`mipmap-hdpi`, `mdpi`, `xhdpi`, `xxhdpi`, `xxxhdpi` foreground & round) and iOS AppIcon suite (20x20 through 1024x1024).
+    *   **Project & Store Assets:** Updated `assets/icons/` (`1080X1080.ico`, `1080X1080.png`, `300X300.png`, `150X150.png`, `71X71.png`), root `icon.png`, `.idx/icon.png`, and `public/favicon.ico`.
+*   **In-App Logo Bundling Fix:** Converted runtime relative string image paths (`src="/icon.png"`) in `TitleBar` and `AppSidebar` to direct static module imports (`import appLogo from '../../public/icon.png'`), eliminating 404 broken image rendering in Next.js Turbopack and desktop offline contexts.
+
+### 🎮 New Gaming Platform: Roblox Creator Hub
+*   **Roblox Distribution Support:** Added Roblox to the **Games** section with comprehensive distribution, monetization, and technical documentation.
+*   **Brand Vector & High-Res Logos:** Generated and integrated high-resolution supersampled `roblox.png` and vector `roblox.svg` into the platform icon registry.
+*   **Dedicated Platform Guide (`/roblox`):** Created a comprehensive guide detailing:
+    *   Zero-maintenance multiplayer cloud servers and cross-platform instant play (PC, Mac, iOS, Android, Xbox, PlayStation, Meta Quest).
+    *   Monetization streams (DevEx Robux-to-fiat cashout, Developer Products, Game Passes, Subscriptions).
+    *   Step-by-step publishing workflow from Roblox Studio to Creator Hub place deployment.
+*   **Youth Safety & Under-16 Audience Guidelines:** Highlighted the requirement and process for the **1,000 Robux refundable fee** when making experiences discoverable to players under 16 years of age.
+
+### 💰 Store Policy & Refundable Fee Clarifications
+*   **Steam Direct Fee Recovery:** Updated the Steam dashboard card, tags, and documentation to explicitly emphasize that the $100 USD Steam Direct deposit is **fully refundable** once the game generates $1,000 in gross revenue.
+*   **Roblox Audience Fee Terms:** Clarified the refundable nature of the 1,000 Robux under-16 audience access fee across tags and platform guides.
+
+### 📦 Platform & Core Synchronization
+*   **Version 1.7.2 Bump:** Synchronized version across `package.json`, `package-lock.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, and `src-tauri/Cargo.lock`.
+
+---
+
 # EasyDist v1.7.1 Release Notes
 
 **Release Date:** September 14, 2026

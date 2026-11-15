@@ -108,9 +108,23 @@ const openSourceTools = [
     icon: getPlatformIcon('Belberi'),
     tags: ['Free', 'FOSS', 'Software', 'Android'],
   },
+  {
+    name: 'AppImageHub',
+    description: 'Central directory for standalone, portable Linux AppImages.',
+    href: '/appimagehub',
+    icon: getPlatformIcon('AppImageHub'),
+    tags: ['Free', 'FOSS', 'Universal', 'Linux'],
+  },
 ];
 
 const proprietaryTools = [
+  {
+    name: 'PortableApps',
+    description: 'Distribute portable Windows apps that run anywhere without installation.',
+    href: '/portableapps',
+    icon: getPlatformIcon('PortableApps'),
+    tags: ['Free', 'Open Source', 'Portable', 'Windows'],
+  },
   {
     name: 'WinGet',
     description: 'Package for the Windows Package Manager.',
@@ -260,16 +274,30 @@ const commercialPlatforms = [
     icon: getPlatformIcon('Vivo V-Appstore'),
     tags: ['Free', 'Software', 'Games', 'Android'],
   },
+  {
+    name: 'TapTap',
+    description: 'Popular games discovery and distribution community for Android and iOS.',
+    href: '/taptap',
+    icon: getPlatformIcon('TapTap'),
+    tags: ['Free', 'Community', 'Games', 'Android', 'iOS'],
+  },
+  {
+    name: 'QooApp',
+    description: 'Curated anime and gaming platform connecting Asian games with global players.',
+    href: '/qooapp',
+    icon: getPlatformIcon('QooApp'),
+    tags: ['Free', 'Anime & Games', 'Android'],
+  },
 ];
 
 // Gaming platforms for Games tab
 const gamingPlatforms = [
   {
     name: 'Steam',
-    description: 'Distribute games on the Steam platform.',
+    description: 'Distribute games on the Steam platform ($100 fee per game, refundable).',
     href: '/steam',
     icon: getPlatformIcon('Steam'),
-    tags: ['Paid', '$100/game', 'Games', 'Windows', 'macOS', 'Linux'],
+    tags: ['Paid', '$100/game (Refundable)', 'Games', 'Windows', 'macOS', 'Linux'],
   },
   {
     name: 'Epic Games Store',
@@ -333,6 +361,27 @@ const gamingPlatforms = [
     href: '/newgrounds',
     icon: getPlatformIcon('Newgrounds'),
     tags: ['Free', 'Indie', 'Games', 'Web', 'HTML5'],
+  },
+  {
+    name: 'Roblox',
+    description: 'Create and publish immersive 3D experiences. Free to publish (1,000 Robux required to reach under-16 audience, refundable).',
+    href: '/roblox',
+    icon: getPlatformIcon('Roblox'),
+    tags: ['Free', '1,000 Robux (<16, Refundable)', 'Luau', 'Games', 'Cross-Platform', 'PC', 'Mobile', 'Console', 'VR'],
+  },
+  {
+    name: 'Humble Bundle',
+    description: 'Direct digital storefront and bundle platform supporting charities and developers.',
+    href: '/humble-bundle',
+    icon: getPlatformIcon('Humble Bundle'),
+    tags: ['Curated', 'Store & Bundles', 'Games', 'Windows', 'macOS', 'Linux'],
+  },
+  {
+    name: 'CrazyGames',
+    description: 'High-traffic browser games portal reaching 30M+ players with instant web games.',
+    href: '/crazygames',
+    icon: getPlatformIcon('CrazyGames'),
+    tags: ['Free', 'Rev Share', 'Games', 'Web', 'HTML5'],
   },
 ];
 
@@ -459,6 +508,41 @@ const languagePlatforms = [
     icon: getPlatformIcon('Go'),
     tags: ['Go', 'Modules', 'Package Manager'],
   },
+  {
+    name: 'Maven Central',
+    description: 'Canonical package repository for Java and JVM libraries via Sonatype Central Portal.',
+    href: '/maven',
+    icon: getPlatformIcon('Maven Central'),
+    tags: ['Free', 'Java', 'JVM', 'Sonatype Central'],
+  },
+  {
+    name: 'Gradle',
+    description: 'Build automation & distribution system with Gradle Plugin Portal (plugins.gradle.org).',
+    href: '/gradle',
+    icon: getPlatformIcon('Gradle'),
+    tags: ['Free', 'Kotlin', 'Java', 'Android', 'Plugin Portal'],
+  },
+  {
+    name: 'RubyGems',
+    description: 'The premier package manager and publishing registry for the Ruby community.',
+    href: '/rubygems',
+    icon: getPlatformIcon('RubyGems'),
+    tags: ['Free', 'FOSS', 'Ruby', 'Gems'],
+  },
+  {
+    name: 'CPAN',
+    description: 'Comprehensive Perl Archive Network for distributing Perl distributions and modules.',
+    href: '/cpan',
+    icon: getPlatformIcon('CPAN'),
+    tags: ['Free', 'FOSS', 'Perl', 'Modules'],
+  },
+  {
+    name: 'Conda',
+    description: 'Cross-platform package and environment manager popular in Python and Data Science.',
+    href: '/conda',
+    icon: getPlatformIcon('Conda'),
+    tags: ['Free', 'FOSS', 'Python', 'Data Science', 'Multi-Language'],
+  },
 ];
 
 const browserExtensionPlatforms = [
@@ -576,6 +660,27 @@ const otherPlatforms = [
     href: '/figma-community',
     icon: getPlatformIcon('Figma Community'),
     tags: ['Free / Paid', 'Design', 'Plugins', 'Web', 'Widgets'],
+  },
+  {
+    name: 'Blender Extensions',
+    description: 'Publish add-ons, themes, and procedural assets to the official Blender Extensions platform.',
+    href: '/blender-extensions',
+    icon: getPlatformIcon('Blender Extensions'),
+    tags: ['Free', 'Open Source', 'Add-ons', '3D', 'Creative'],
+  },
+  {
+    name: 'Unity Asset Store',
+    description: 'Monetize and distribute 3D models, tools, shaders, and templates for Unity developers.',
+    href: '/unity-asset-store',
+    icon: getPlatformIcon('Unity Asset Store'),
+    tags: ['Free & Paid', 'Assets', 'Tools', '3D', 'Unity'],
+  },
+  {
+    name: 'Fab',
+    description: 'Epic Games unified digital marketplace for 3D assets, Unreal Engine plugins, and animations.',
+    href: '/fab',
+    icon: getPlatformIcon('Fab'),
+    tags: ['88/12 Split', 'Epic Games', 'Fab', 'Unreal Engine', '3D Assets'],
   },
 ];
 

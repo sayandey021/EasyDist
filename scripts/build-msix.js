@@ -73,7 +73,7 @@ console.log(`[OK] Using Windows SDK MakeAppx: ${makeAppxPath}`);
 
 // 2. Build Tauri release binary
 console.log('\n[1/5] Building Tauri release binary...');
-execSync('npm run tauri:build', { stdio: 'inherit' });
+execSync('npx tauri build --no-bundle', { stdio: 'inherit' });
 
 const exePath = path.join('src-tauri', 'target', 'release', 'easydist.exe');
 if (!fs.existsSync(exePath)) {

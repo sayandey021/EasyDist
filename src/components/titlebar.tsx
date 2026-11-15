@@ -3,6 +3,7 @@
 import React, { memo, useEffect, useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import appLogo from '../../public/icon.png';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { flushSync } from 'react-dom';
@@ -39,6 +40,7 @@ export const ALL_PLATFORMS: PlatformItem[] = [
 
   // Windows
   { id: 'chocolatey', name: 'Chocolatey', category: 'Windows', href: '/chocolatey', logo: PlatformLogos['Chocolatey'] },
+  { id: 'portableapps', name: 'PortableApps', category: 'Windows', href: '/portableapps', logo: PlatformLogos['PortableApps'] },
   { id: 'scoop', name: 'Scoop', category: 'Windows', href: '/scoop', logo: PlatformLogos['Scoop'] },
   { id: 'winget', name: 'WinGet', category: 'Windows', href: '/winget', logo: PlatformLogos['WinGet'] },
 
@@ -47,6 +49,7 @@ export const ALL_PLATFORMS: PlatformItem[] = [
   { id: 'macports', name: 'MacPorts', category: 'macOS', href: '/macports', logo: PlatformLogos['MacPorts'] },
 
   // Linux
+  { id: 'appimagehub', name: 'AppImageHub', category: 'Linux', href: '/appimagehub', logo: PlatformLogos['AppImageHub'] },
   { id: 'aur', name: 'AUR', category: 'Linux', href: '/aur', logo: PlatformLogos['AUR'] },
   { id: 'copr', name: 'Copr', category: 'Linux', href: '/copr', logo: PlatformLogos['Copr'] },
   { id: 'flathub', name: 'Flathub', category: 'Linux', href: '/flathub', logo: PlatformLogos['Flathub'] },
@@ -74,20 +77,25 @@ export const ALL_PLATFORMS: PlatformItem[] = [
   { id: 'microsoft-store', name: 'Microsoft Store', category: 'Commercial', href: '/microsoft-store', logo: PlatformLogos['Microsoft Store'] },
   { id: 'oppo-market', name: 'OPPO App Market', category: 'Commercial', href: '/oppo-market', logo: PlatformLogos['OPPO App Market'] },
   { id: 'play-store', name: 'Google Play Store', category: 'Commercial', href: '/play-store', logo: PlatformLogos['Google Play Store'] },
+  { id: 'qooapp', name: 'QooApp', category: 'Commercial', href: '/qooapp', logo: PlatformLogos['QooApp'] },
   { id: 'softonic', name: 'Softonic', category: 'Commercial', href: '/softonic', logo: PlatformLogos['Softonic'] },
+  { id: 'taptap', name: 'TapTap', category: 'Commercial', href: '/taptap', logo: PlatformLogos['TapTap'] },
   { id: 'uptodown', name: 'Uptodown', category: 'Commercial', href: '/uptodown', logo: PlatformLogos['Uptodown'] },
   { id: 'vivo-appstore', name: 'Vivo V-Appstore', category: 'Commercial', href: '/vivo-appstore', logo: PlatformLogos['Vivo V-Appstore'] },
   { id: 'xiaomi-getapps', name: 'Xiaomi GetApps', category: 'Commercial', href: '/xiaomi-getapps', logo: PlatformLogos['Xiaomi GetApps'] },
 
   // Gaming
+  { id: 'crazygames', name: 'CrazyGames', category: 'Gaming', href: '/crazygames', logo: PlatformLogos['CrazyGames'] },
   { id: 'epic-games', name: 'Epic Games Store', category: 'Gaming', href: '/epic-games', logo: PlatformLogos['Epic Games Store'] },
   { id: 'gamejolt', name: 'Game Jolt', category: 'Gaming', href: '/gamejolt', logo: PlatformLogos['Game Jolt'] },
   { id: 'gog', name: 'GOG.com', category: 'Gaming', href: '/gog', logo: PlatformLogos['GOG.com'] },
+  { id: 'humble-bundle', name: 'Humble Bundle', category: 'Gaming', href: '/humble-bundle', logo: PlatformLogos['Humble Bundle'] },
   { id: 'itch-io', name: 'Itch.io', category: 'Gaming', href: '/itch-io', logo: PlatformLogos['Itch.io'] },
   { id: 'newgrounds', name: 'Newgrounds', category: 'Gaming', href: '/newgrounds', logo: PlatformLogos['Newgrounds'] },
   { id: 'nintendo', name: 'Nintendo', category: 'Gaming', href: '/nintendo', logo: PlatformLogos['Nintendo'] },
   { id: 'playstation', name: 'PlayStation', category: 'Gaming', href: '/playstation', logo: PlatformLogos['PlayStation'] },
   { id: 'poki', name: 'Poki', category: 'Gaming', href: '/poki', logo: PlatformLogos['Poki'] },
+  { id: 'roblox', name: 'Roblox', category: 'Gaming', href: '/roblox', logo: PlatformLogos['Roblox'] },
   { id: 'steam', name: 'Steam', category: 'Gaming', href: '/steam', logo: PlatformLogos['Steam'] },
   { id: 'xbox', name: 'Xbox', category: 'Gaming', href: '/xbox', logo: PlatformLogos['Xbox'] },
 
@@ -104,12 +112,17 @@ export const ALL_PLATFORMS: PlatformItem[] = [
   // Language Managers
   { id: 'bun', name: 'Bun', category: 'Language Managers', href: '/bun', logo: PlatformLogos['Bun'] },
   { id: 'cargo', name: 'Cargo', category: 'Language Managers', href: '/cargo', logo: PlatformLogos['Cargo'] },
+  { id: 'conda', name: 'Conda', category: 'Language Managers', href: '/conda', logo: PlatformLogos['Conda'] },
+  { id: 'cpan', name: 'CPAN', category: 'Language Managers', href: '/cpan', logo: PlatformLogos['CPAN'] },
   { id: 'dockerhub', name: 'Docker Hub', category: 'Language Managers', href: '/dockerhub', logo: PlatformLogos['Docker Hub'] },
   { id: 'go', name: 'Go', category: 'Language Managers', href: '/go', logo: PlatformLogos['Go'] },
+  { id: 'maven', name: 'Maven Central', category: 'Language Managers', href: '/maven', logo: PlatformLogos['Maven Central'] },
+  { id: 'gradle', name: 'Gradle', category: 'Language Managers', href: '/gradle', logo: PlatformLogos['Gradle'] },
   { id: 'npm', name: 'npm', category: 'Language Managers', href: '/npm', logo: PlatformLogos['npm'] },
   { id: 'nuget', name: 'NuGet', category: 'Language Managers', href: '/nuget', logo: PlatformLogos['NuGet'] },
   { id: 'packagist', name: 'Packagist', category: 'Language Managers', href: '/packagist', logo: PlatformLogos['Packagist'] },
   { id: 'pip', name: 'Pip', category: 'Language Managers', href: '/pip', logo: PlatformLogos['Pip'] },
+  { id: 'rubygems', name: 'RubyGems', category: 'Language Managers', href: '/rubygems', logo: PlatformLogos['RubyGems'] },
   { id: 'vcpkg', name: 'vcpkg', category: 'Language Managers', href: '/vcpkg', logo: PlatformLogos['vcpkg'] },
 
   // Browser Extensions
@@ -123,6 +136,7 @@ export const ALL_PLATFORMS: PlatformItem[] = [
   { id: 'naver-whale', name: 'Naver Whale', category: 'Browser Extensions', href: '/naver-whale', logo: PlatformLogos['Naver Whale'] },
 
   // Other (IDE & Developer Ecosystems)
+  { id: 'blender-extensions', name: 'Blender Extensions', category: 'Other', href: '/blender-extensions', logo: PlatformLogos['Blender Extensions'] },
   { id: 'vscode-marketplace', name: 'VS Code Marketplace', category: 'Other', href: '/vscode-marketplace', logo: PlatformLogos['VS Code Marketplace'] },
   { id: 'jetbrains-marketplace', name: 'JetBrains Marketplace', category: 'Other', href: '/jetbrains-marketplace', logo: PlatformLogos['JetBrains Marketplace'] },
   { id: 'open-vsx', name: 'Open VSX Registry', category: 'Other', href: '/open-vsx', logo: PlatformLogos['Open VSX Registry'] },
@@ -131,6 +145,9 @@ export const ALL_PLATFORMS: PlatformItem[] = [
   { id: 'obsidian-plugins', name: 'Obsidian Plugins', category: 'Other', href: '/obsidian-plugins', logo: PlatformLogos['Obsidian Plugins'] },
   { id: 'raycast-store', name: 'Raycast Store', category: 'Other', href: '/raycast-store', logo: PlatformLogos['Raycast Store'] },
   { id: 'figma-community', name: 'Figma Community', category: 'Other', href: '/figma-community', logo: PlatformLogos['Figma Community'] },
+  { id: 'unity-asset-store', name: 'Unity Asset Store', category: 'Other', href: '/unity-asset-store', logo: PlatformLogos['Unity Asset Store'] },
+  { id: 'fab', name: 'Fab', category: 'Other', href: '/fab', logo: PlatformLogos['Fab'] },
+  { id: 'unreal-engine-marketplace', name: 'Fab (Unreal Engine Marketplace)', category: 'Other', href: '/fab', logo: PlatformLogos['Fab'] },
 ];
 
 // Helper to look up active route details
@@ -290,11 +307,12 @@ export function TitleBar() {
         >
           <div className="relative flex items-center justify-center">
             <Image
-              src="/icon.png"
+              src={appLogo}
               alt="EasyDist"
               width={18}
               height={18}
               className="rounded-sm object-contain group-hover:scale-110 transition-transform duration-200 drop-shadow-sm"
+              priority
             />
           </div>
           <span className="font-semibold tracking-tight text-xs text-foreground group-hover:text-primary transition-colors">

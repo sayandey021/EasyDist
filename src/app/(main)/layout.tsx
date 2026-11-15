@@ -14,7 +14,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         <AppSidebar />
       </Sidebar>
       <SidebarInset>
-        <div className="p-4 lg:p-6">
+        <div className="p-4 lg:p-6 pb-12 lg:pb-16">
           <BackButton />
           {children}
         </div>

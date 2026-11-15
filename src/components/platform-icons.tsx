@@ -21,6 +21,9 @@ export const PlatformLogos: Record<string, string> = {
     'Game Jolt': '/logos/gamejolt.png',
     'Poki': '/logos/poki.png',
     'Newgrounds': '/logos/newgrounds.png',
+    'Roblox': '/logos/roblox.png',
+    'Humble Bundle': '/logos/humble-bundle.svg',
+    'CrazyGames': '/logos/crazygames.svg',
 
     // Commercial App Stores
     'Google Play Store': '/logos/google-play.png',
@@ -43,6 +46,8 @@ export const PlatformLogos: Record<string, string> = {
     'Vivo V-Appstore': '/logos/vivo-appstore.svg',
     'IzzyOnDroid': '/logos/izzyondroid.png',
     'Belberi': '/logos/belberi.png',
+    'TapTap': '/logos/taptap.svg',
+    'QooApp': '/logos/qooapp.svg',
 
     // Open Source / Package Managers
     'Flathub': '/logos/flathub.png',
@@ -57,6 +62,8 @@ export const PlatformLogos: Record<string, string> = {
     'WinGet': '/logos/winget.png',
     'Copr': '/logos/copr.png',
     'OBS': '/logos/obs.png',
+    'PortableApps': '/logos/portableapps.svg',
+    'AppImageHub': '/logos/appimagehub.svg',
 
     // Source Control
     'GitHub': '/logos/github.svg',
@@ -76,6 +83,13 @@ export const PlatformLogos: Record<string, string> = {
     'NuGet': '/logos/nuget-color.svg',
     'Packagist': '/logos/packagist.png',
     'Go': '/logos/go.png',
+    'Maven': '/logos/maven.svg',
+    'Maven Central': '/logos/maven.svg',
+    'Gradle': '/logos/gradle.svg',
+    'Maven / Gradle': '/logos/maven.svg',
+    'RubyGems': '/logos/rubygems.svg',
+    'CPAN': '/logos/cpan.svg',
+    'Conda': '/logos/conda.svg',
 
     // Browser Extensions
     'Chrome Web Store': '/logos/chrome-web-store.svg',
@@ -97,6 +111,10 @@ export const PlatformLogos: Record<string, string> = {
     'Obsidian Plugins': '/logos/obsidian.svg',
     'Raycast Store': '/logos/raycast.svg',
     'Figma Community': '/logos/figma.svg',
+    'Blender Extensions': '/logos/blender.svg',
+    'Unity Asset Store': '/logos/unity.svg',
+    'Fab': '/logos/fab.svg',
+    'Unreal Engine Marketplace': '/logos/fab.svg',
 };
 
 // Component that renders platform logo as PNG image
