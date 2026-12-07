@@ -1,6 +1,6 @@
 [package]
 name = "easydist"
-version = "1.8.0"
+version = "1.8.1"
 description = "EasyDist - Distribution Helper Tool"
 authors = ["Saayan Studio"]
 edition = "2021"

@@ -284,6 +284,7 @@ const gamingItems = [
   { href: '/roblox', logoPath: PlatformLogos['Roblox'], label: 'Roblox' },
   { href: '/steam', logoPath: PlatformLogos['Steam'], label: 'Steam' },
   { href: '/xbox', logoPath: PlatformLogos['Xbox'], label: 'Xbox' },
+  { href: '/youtube-playables', logoPath: PlatformLogos['YouTube Playables'], label: 'YouTube Playables' },
 ];
 
 const gitItems = [

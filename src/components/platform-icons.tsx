@@ -24,6 +24,7 @@ export const PlatformLogos: Record<string, string> = {
     'Roblox': '/logos/roblox.png',
     'Humble Bundle': '/logos/humble-bundle.svg',
     'CrazyGames': '/logos/crazygames.svg',
+    'YouTube Playables': '/logos/youtube-playables.svg',
 
     // Commercial App Stores
     'Google Play Store': '/logos/google-play.png',

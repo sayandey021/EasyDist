@@ -42,7 +42,7 @@
 
 **EasyDist** is a modern desktop application that simplifies software distribution by providing a unified hub for publishing your apps across 30+ platforms. Whether you're distributing games, mobile apps, or desktop software, EasyDist guides you through the submission process for each platform with step-by-step instructions and interactive wizards.
 
-Built with Next.js and Electron, EasyDist offers a beautiful Windows 11-style interface with Mica effects, smooth animations, and a premium user experience.
+Built with Next.js and Tauri v2, EasyDist offers a beautiful Windows 11-style interface with Mica effects, smooth animations, and a premium user experience.
 
 ## ✨ Features
 
@@ -123,8 +123,9 @@ Download the latest installer from the [Releases](https://github.com/sayandey021
 ## 🛠️ Development
 
 ### Prerequisites
-- Node.js 18+
-- npm or yarn
+- [Node.js](https://nodejs.org/) 18.18 or newer (20 LTS recommended — see `.nvmrc`)
+- [Rust](https://www.rust-lang.org/tools/install) stable toolchain
+- WebView2 runtime (preinstalled on Windows 11)
 
 ### Setup
 ```bash
@@ -135,27 +136,45 @@ cd EasyDist
 # Install dependencies
 npm install
 
-# Run in development mode
-npm run electron:dev
+# Run the UI in the browser (http://localhost:9002)
+npm run dev
+
+# Run the full desktop app with the Tauri shell
+npm run tauri:dev
 ```
 
 ### Build
 ```bash
-# Build Windows installer (.exe)
-npm run electron:build:nsis
+# Production desktop build
+npm run tauri:build
 
-# Build MSIX package
-npm run electron:build:msix
+# Windows installer (.exe / NSIS)
+npm run tauri:build:nsis
+
+# Windows installer (.msi)
+npm run tauri:build:msi
+
+# Microsoft Store package (.msix)
+npm run tauri:build:msix
 ```
+
+### Quality checks
+```bash
+npm run typecheck   # TypeScript
+npm run build       # Next.js static export
+npm run clean       # Remove build caches, keep installers in dist/
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the repository layout and contribution conventions.
 
 ## 🏗️ Tech Stack
 
-- **Framework:** [Next.js 15](https://nextjs.org/) with React 18
-- **Desktop:** [Electron](https://www.electronjs.org/)
+- **Framework:** [Next.js 15](https://nextjs.org/) (App Router, static export) with React 18
+- **Desktop Shell:** [Tauri v2](https://v2.tauri.app/) (Rust)
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/)
 - **UI Components:** [Radix UI](https://www.radix-ui.com/) + [shadcn/ui](https://ui.shadcn.com/)
 - **Animations:** [Framer Motion](https://www.framer.com/motion/)
-- **Windows Effects:** [Mica Electron](https://github.com/AdiHarif/mica-electron)
+- **Windows Effects:** Native Mica / Fluent backdrops provided by Tauri
 
 ## 📄 License
 
@@ -163,7 +182,7 @@ This project is licensed under the [AGPL-3.0 License](LICENSE).
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a Pull Request. Bug reports and platform requests use the templates under `.github/ISSUE_TEMPLATE/`.
 
 ## ☕ Support
 

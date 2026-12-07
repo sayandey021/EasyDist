@@ -1,5 +1,7 @@
 @echo off
 setlocal
+REM Run from the repository root, regardless of where this script is invoked from.
+cd /d "%~dp0.."
 
 echo ===================================================
 echo EasyDist Version Changer

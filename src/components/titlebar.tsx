@@ -98,6 +98,7 @@ export const ALL_PLATFORMS: PlatformItem[] = [
   { id: 'roblox', name: 'Roblox', category: 'Gaming', href: '/roblox', logo: PlatformLogos['Roblox'] },
   { id: 'steam', name: 'Steam', category: 'Gaming', href: '/steam', logo: PlatformLogos['Steam'] },
   { id: 'xbox', name: 'Xbox', category: 'Gaming', href: '/xbox', logo: PlatformLogos['Xbox'] },
+  { id: 'youtube-playables', name: 'YouTube Playables', category: 'Gaming', href: '/youtube-playables', logo: PlatformLogos['YouTube Playables'] },
 
   // Source Control
   { id: 'bitbucket', name: 'Bitbucket', category: 'Source Control', href: '/bitbucket', logo: PlatformLogos['Bitbucket'] },

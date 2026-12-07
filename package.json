@@ -1,6 +1,6 @@
 {
   "name": "easydist",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "EasyDist - Distribution Helper Tool",
   "author": "Saayan Studio",
   "private": true,
@@ -18,7 +18,7 @@
     "tauri:build:msix": "node scripts/build-msix.js",
     "clean": "node scripts/clean.js",
     "clean:all": "node scripts/clean.js --all",
-    "clean:cache": "clean.bat"
+    "clean:cache": "scripts/clean.bat --no-pause"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.11.1",

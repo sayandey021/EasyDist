@@ -1,6 +1,7 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+REM Run from the repository root, regardless of where this script is invoked from.
+cd /d "%~dp0.."
 
 echo ===================================================
 echo           EasyDist Temporary Files Cleaner
@@ -68,5 +69,5 @@ echo [SUCCESS] Temporary build caches cleaned successfully!
 echo Gigabytes of disk space have been freed.
 echo ===================================================
 echo(
-
-pause
+REM Keep the window open on double-click, but not when called from npm.
+if /i not "%~1"=="--no-pause" pause

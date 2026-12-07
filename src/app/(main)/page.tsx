@@ -383,6 +383,13 @@ const gamingPlatforms = [
     icon: getPlatformIcon('CrazyGames'),
     tags: ['Free', 'Rev Share', 'Games', 'Web', 'HTML5'],
   },
+  {
+    name: 'YouTube Playables',
+    description: 'Instant HTML5 games playable inside YouTube across 100+ countries and regions.',
+    href: '/youtube-playables',
+    icon: getPlatformIcon('YouTube Playables'),
+    tags: ['Early Access', 'Ad Revenue', 'Games', 'Web', 'HTML5'],
+  },
 ];
 
 const sourceControlPlatforms = [

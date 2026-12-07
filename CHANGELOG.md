@@ -4,6 +4,24 @@ All notable changes to the EasyDist distribution helper platform are documented 
 
 ---
 
+# EasyDist v1.8.1
+
+**Release Date:** December 5, 2026
+
+EasyDist **v1.8.1** adds **YouTube Playables**, Google's instant HTML5 game surface inside YouTube, and wires it into every navigation surface of the app.
+
+## 🚀 What's New & Enhancements
+
+### 🎮 Gaming & Web Marketplaces
+*   **YouTube Playables (`/youtube-playables`):** Added distribution guidance for Google's gaming surface inside YouTube. Covers early access developer onboarding, Playables SDK lifecycle integration (`ytgame`), ads-based monetization (pre-roll, interstitial, rewarded), cloud saves, Test Suite validation, and certification requirements across 100+ countries and regions.
+
+### 🔍 Platform UI, Navigation & Vector Logos
+*   **Vector Logo:** Added `public/logos/youtube-playables.svg` and registered it in `PlatformLogos` alongside the existing store marks.
+*   **Dashboard Card:** Added a YouTube Playables tile to the Gaming grid on the main dashboard, tagged `Early Access`, `Ad Revenue`, `Games`, `Web` and `HTML5`.
+*   **Sidebar & Search:** Registered the platform in `gamingItems` and the `ALL_PLATFORMS` index, so it resolves from both the sidebar and the title bar search.
+
+---
+
 # EasyDist v1.8.0
 
 **Release Date:** November 15, 2026

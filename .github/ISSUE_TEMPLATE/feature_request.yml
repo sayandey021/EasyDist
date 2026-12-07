@@ -1,0 +1,40 @@
+name: Feature or platform request
+description: Suggest a new distribution platform, wizard, or improvement.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        EasyDist covers 30+ stores, package managers and marketplaces. If your idea adds another one,
+        include a link to the developer documentation so the details can be verified.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the gap in your current distribution workflow.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+
+  - type: input
+    id: docs
+    attributes:
+      label: Official developer documentation
+      description: Required for new platform requests.
+      placeholder: https://developer.example.com/docs
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
